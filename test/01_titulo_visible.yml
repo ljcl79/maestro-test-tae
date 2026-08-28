@@ -3,4 +3,4 @@ appId: com.calculadoraimc
 # Equivalente a: it("Seleccionar un elmento")
 - launchApp
 - assertVisible:
-    text: "Calculadora de IMC"
+    text: "Título: Calculadora de IMC"
