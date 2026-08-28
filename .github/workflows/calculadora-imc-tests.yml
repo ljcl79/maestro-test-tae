@@ -9,7 +9,7 @@ on:
 
 jobs:
   maestro-tests:
-    runs-on: macos-13
+    runs-on: ubuntu-latest
     timeout-minutes: 30
 
     steps:
@@ -27,6 +27,12 @@ jobs:
           curl -Ls "https://get.maestro.mobile.dev" | bash
           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
 
+      - name: Habilitar KVM (aceleración del emulador)
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
       - name: Habilitar AVD cache
         uses: actions/cache@v4
         with:
@@ -40,7 +46,7 @@ jobs:
         with:
           api-level: 34
           target: google_apis
-          arch: x86_64 # macos-13 es Intel; HVF no soporta virtualización anidada en runners ARM
+          arch: x86_64 # Ubuntu runners tienen KVM; aceleración de hardware disponible
           profile: pixel_5
           avd-name: maestro_avd
           force-avd-creation: false
