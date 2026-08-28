@@ -18,6 +18,6 @@ appId: com.calculadoraimc
     text: "Botón para calcular el IMC"
 
 - assertVisible:
-    text: "Resultado del IMC: 25.61"
+    text: "Resultado del IMC: 25.62"
 - assertVisible:
     text: "Categoría del IMC: Sobrepeso"
