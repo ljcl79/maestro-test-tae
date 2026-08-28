@@ -24,7 +24,7 @@ jobs:
 
       - name: Instalar Maestro CLI
         run: |
-          curl -Ls "https://mobile.dev" | bash
+          curl -Ls "https://get.maestro.mobile.dev" | bash
           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
 
       - name: Habilitar AVD cache
@@ -54,7 +54,7 @@ jobs:
             mkdir -p maestro-output
 
             # Ejecuta Maestro exportando el reporte XML
-            maestro --format junit --output maestro-output/report.xml test test/01_titulo_visible.yml test/02_calcular_imc.yml
+            maestro test --format junit --output maestro-output/report.xml test/01_titulo_visible.yml test/02_calcular_imc.yml
 
       - name: Subir reporte de Maestro
         if: always()
