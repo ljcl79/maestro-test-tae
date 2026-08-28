@@ -1,0 +1,14 @@
+# ProductDetailPage - detalle de producto y añadir al carrito
+# Params esperados (env): PRODUCT_NAME
+
+- assertVisible:
+    id: "product_detail_name"
+- assertVisible:
+    text: "${PRODUCT_NAME}"
+
+- tapOn:
+    id: "Botón para añadir al carrito"
+- assertVisible:
+    id: "android:id/button1"
+- tapOn:
+    id: "android:id/button1"

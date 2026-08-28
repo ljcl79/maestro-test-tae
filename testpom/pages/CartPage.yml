@@ -1,0 +1,13 @@
+# CartPage - abrir y validar carrito
+# Params esperados (env): PRODUCT_NAME, TOTAL_PRICE
+
+- tapOn:
+    text: "Carrito.*"
+
+- assertVisible:
+    text: "Mi Carrito"
+- assertVisible:
+    text: "${PRODUCT_NAME}"
+- assertVisible:
+    id: "total_price_text"
+    text: "${TOTAL_PRICE}"

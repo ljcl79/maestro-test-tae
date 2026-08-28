@@ -1,0 +1,13 @@
+# LoginPage - acciones de la pantalla de login
+# Params esperados (env): USERNAME, PASSWORD
+
+- tapOn:
+    id: "Campo de entrada para el nombre de usuario"
+- inputText: "${USERNAME}"
+- tapOn:
+    id: "Campo de entrada para la contraseña"
+- inputText: "${PASSWORD}"
+- tapOn:
+    id: "Botón para iniciar sesión"
+- assertVisible:
+    text: "Catálogo"

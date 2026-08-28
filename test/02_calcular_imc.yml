@@ -1,0 +1,23 @@
+appId: com.calculadoraimc
+---
+# Equivalente a: it("Calcular peso con valores validos")
+- launchApp
+
+- assertVisible:
+    text: "Botón para calcular el IMC"
+
+- tapOn:
+    text: "Entrada de Peso en kilogramos"
+- inputText: "83"
+
+- tapOn:
+    id: "height_input"
+- inputText: "180"
+
+- tapOn:
+    text: "Botón para calcular el IMC"
+
+- assertVisible:
+    text: "Resultado del IMC: 25.61"
+- assertVisible:
+    text: "Categoría del IMC: Sobrepeso"

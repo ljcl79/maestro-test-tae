@@ -1,0 +1,41 @@
+appId: com.ecommerce
+---
+# Equivalente a: it("debería validar contenido y total del carrito tras la compra")
+- launchApp
+
+- tapOn:
+    id: "Campo de entrada para el nombre de usuario"
+- inputText: "testuser"
+- tapOn:
+    id: "Campo de entrada para la contraseña"
+- inputText: "password123"
+- tapOn:
+    id: "Botón para iniciar sesión"
+- assertVisible:
+    text: "Catálogo"
+
+- tapOn:
+    id: "Campo para buscar productos"
+- inputText: "Smartphone X"
+- tapOn:
+    id: "Ver detalles de Smartphone X"
+- assertVisible:
+    text: "Smartphone X"
+
+- tapOn:
+    id: "Botón para añadir al carrito"
+- assertVisible:
+    id: "android:id/button1"
+- tapOn:
+    id: "android:id/button1"
+
+- tapOn:
+    text: "Carrito.*"
+
+- assertVisible:
+    text: "Mi Carrito"
+- assertVisible:
+    text: "Smartphone X"
+- assertVisible:
+    id: "total_price_text"
+    text: "\\$799.50"

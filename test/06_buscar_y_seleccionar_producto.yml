@@ -1,0 +1,27 @@
+appId: com.ecommerce
+---
+# Equivalente a: it("debería buscar y seleccionar un producto")
+- launchApp
+
+- tapOn:
+    id: "Campo de entrada para el nombre de usuario"
+- inputText: "testuser"
+- tapOn:
+    id: "Campo de entrada para la contraseña"
+- inputText: "password123"
+- tapOn:
+    id: "Botón para iniciar sesión"
+- assertVisible:
+    text: "Catálogo"
+
+- tapOn:
+    id: "Campo para buscar productos"
+- inputText: "Smartphone X"
+
+- tapOn:
+    id: "Ver detalles de Smartphone X"
+
+- assertVisible:
+    id: "product_detail_name"
+- assertVisible:
+    text: "Smartphone X"

@@ -1,0 +1,11 @@
+appId: com.gestortareasapp
+---
+# Equivalente a: it("debería hacer swipe hasta el final de la lista de tareas")
+- launchApp
+
+- scrollUntilVisible:
+    element:
+      text: ".*"
+    direction: DOWN
+    timeout: 10000
+    speed: 40

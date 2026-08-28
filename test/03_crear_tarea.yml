@@ -1,0 +1,27 @@
+appId: com.gestortareasapp
+---
+# Equivalente a: it("debería crear una nueva tarea y validarla en la lista")
+- launchApp
+
+- tapOn:
+    id: "+"
+
+- assertVisible:
+    text: "Nueva Tarea"
+
+- tapOn:
+    text: "Ej: Comprar víveres"
+- inputText: "Revisar pruebas E2E con Maestro"
+
+- tapOn:
+    text: "Descripción detallada de la tarea..."
+- inputText: "Asegurar que los selectores funcionan."
+
+- tapOn:
+    text: "En Progreso"
+
+- tapOn:
+    id: "Guardar"
+
+- assertVisible:
+    text: "Revisar pruebas E2E con Maestro"

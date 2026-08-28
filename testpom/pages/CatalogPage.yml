@@ -1,0 +1,8 @@
+# CatalogPage - buscar y seleccionar producto
+# Params esperados (env): PRODUCT_NAME
+
+- tapOn:
+    id: "Campo para buscar productos"
+- inputText: "${PRODUCT_NAME}"
+- tapOn:
+    id: "Ver detalles de ${PRODUCT_NAME}"

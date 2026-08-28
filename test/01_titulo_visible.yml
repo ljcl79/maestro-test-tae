@@ -1,0 +1,9 @@
+
+appId: com.calculadoraimc
+---
+# Equivalente a: it("Seleccionar un elmento")
+- launchApp
+- assertVisible:
+    text: "Título: Calculadora de IMC"
+- tapOn:
+    id: "parentPanel"

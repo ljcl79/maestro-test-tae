@@ -1,0 +1,10 @@
+appId: com.ecommerce
+---
+# Equivalente a: it("debería iniciar sesión correctamente")
+- launchApp
+
+- runFlow:
+    file: ../pages/LoginPage.yml
+    env:
+      USERNAME: "testuser"
+      PASSWORD: "password123"

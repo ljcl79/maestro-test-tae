@@ -1,0 +1,18 @@
+appId: com.ecommerce
+---
+# Equivalente a: it("debería iniciar sesión correctamente")
+- launchApp
+
+- tapOn:
+    id: "Campo de entrada para el nombre de usuario"
+- inputText: "testuser"
+
+- tapOn:
+    id: "Campo de entrada para la contraseña"
+- inputText: "password123"
+
+- tapOn:
+    id: "Botón para iniciar sesión"
+
+- assertVisible:
+    text: "Catálogo"

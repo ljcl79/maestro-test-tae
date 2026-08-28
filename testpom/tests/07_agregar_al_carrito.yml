@@ -1,0 +1,20 @@
+appId: com.ecommerce
+---
+# Equivalente a: it("debería añadir un producto al carrito")
+- launchApp
+
+- runFlow:
+    file: ../pages/LoginPage.yml
+    env:
+      USERNAME: "testuser"
+      PASSWORD: "password123"
+
+- runFlow:
+    file: ../pages/CatalogPage.yml
+    env:
+      PRODUCT_NAME: "Smartphone X"
+
+- runFlow:
+    file: ../pages/ProductDetailPage.yml
+    env:
+      PRODUCT_NAME: "Smartphone X"

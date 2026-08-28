@@ -1,0 +1,31 @@
+appId: com.ecommerce
+---
+# Equivalente a: it("debería añadir un producto al carrito")
+- launchApp
+
+- tapOn:
+    id: "Campo de entrada para el nombre de usuario"
+- inputText: "testuser"
+- tapOn:
+    id: "Campo de entrada para la contraseña"
+- inputText: "password123"
+- tapOn:
+    id: "Botón para iniciar sesión"
+- assertVisible:
+    text: "Catálogo"
+
+- tapOn:
+    id: "Campo para buscar productos"
+- inputText: "Smartphone X"
+- tapOn:
+    id: "Ver detalles de Smartphone X"
+- assertVisible:
+    text: "Smartphone X"
+
+- tapOn:
+    id: "Botón para añadir al carrito"
+
+- assertVisible:
+    id: "android:id/button1"
+- tapOn:
+    id: "android:id/button1"

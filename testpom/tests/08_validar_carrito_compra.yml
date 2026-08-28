@@ -1,0 +1,26 @@
+appId: com.ecommerce
+---
+# Equivalente a: it("debería validar contenido y total del carrito tras la compra")
+- launchApp
+
+- runFlow:
+    file: ../pages/LoginPage.yml
+    env:
+      USERNAME: "testuser"
+      PASSWORD: "password123"
+
+- runFlow:
+    file: ../pages/CatalogPage.yml
+    env:
+      PRODUCT_NAME: "Smartphone X"
+
+- runFlow:
+    file: ../pages/ProductDetailPage.yml
+    env:
+      PRODUCT_NAME: "Smartphone X"
+
+- runFlow:
+    file: ../pages/CartPage.yml
+    env:
+      PRODUCT_NAME: "Smartphone X"
+      TOTAL_PRICE: "\\$799.50"

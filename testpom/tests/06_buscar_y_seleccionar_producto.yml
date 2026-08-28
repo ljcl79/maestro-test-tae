@@ -1,0 +1,20 @@
+appId: com.ecommerce
+---
+# Equivalente a: it("debería buscar y seleccionar un producto")
+- launchApp
+
+- runFlow:
+    file: ../pages/LoginPage.yml
+    env:
+      USERNAME: "testuser"
+      PASSWORD: "password123"
+
+- runFlow:
+    file: ../pages/CatalogPage.yml
+    env:
+      PRODUCT_NAME: "Smartphone X"
+
+- assertVisible:
+    id: "product_detail_name"
+- assertVisible:
+    text: "Smartphone X"
